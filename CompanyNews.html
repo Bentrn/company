@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>乐驰达 - 公司新闻</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/news.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+      <h1 class="logo">廊坊市乐驰达电力工程有限公司</h1>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+                <li><a class="active" href="CompanyNews_v2.html">公司新闻</a></li>
+          </ul>
+      </nav>
+        <div class="auth-links">
+            <a href="login.html">登录</a>
+            <span class="sep">|</span>
+            <a href="register.html">注册</a>
+        </div>
+  </div>
+</header>
+
+<main class="news-main container" id="news-main">
+    <section class="news-hero">
+        <h2>新闻中心</h2>
+        <p class="lead">关注公司最新动态、行业资讯与项目进展。</p>
+    </section>
+
+    <section class="news-controls" aria-label="新闻筛选与搜索">
+        <div class="controls-left">
+            <input id="searchInput" type="search" placeholder="搜索标题、内容或标签..." aria-label="搜索新闻">
+            <select id="categorySelect" aria-label="按分类筛选">
+                <option value="all">全部分类</option>
+            </select>
+            <select id="sortSelect" aria-label="排序选项">
+                <option value="newest">按时间：最新</option>
+                <option value="oldest">按时间：最早</option>
+            </select>
+        </div>
+        <div class="controls-right">
+            <div id="tagsContainer" class="tags"></div>
+        </div>
+    </section>
+
+    <section id="newsList" class="news-list" aria-live="polite">
+        <!-- JavaScript 将渲染新闻卡片 -->
+    </section>
+
+    <nav id="pagination" class="pagination" aria-label="新闻分页"></nav>
+</main>
+
+<!-- 新闻详情模态 -->
+<div id="newsModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+        <button id="modalClose" class="modal-close" aria-label="关闭">×</button>
+        <article id="modalArticle">
+            <h3 id="modalTitle"></h3>
+            <div class="meta"><span id="modalDate"></span> · <span id="modalCategory"></span></div>
+            <img id="modalImage" alt="新闻图片" class="modal-image" src=""/>
+            <div id="modalBody" class="modal-body"></div>
+        </article>
+    </div>
+    <div class="modal-backdrop" data-dismiss="true"></div>
+</div>
+
+<script src="js/news.js" defer></script>
+<script>
+  // 页面加载完成后检查是否有从首页传递过来的新闻ID
+  document.addEventListener('DOMContentLoaded', function() {
+    const selectedNewsId = sessionStorage.getItem('selectedNewsId');
+    if (selectedNewsId) {
+      // 清除sessionStorage中的值，防止重复显示
+      sessionStorage.removeItem('selectedNewsId');
+      
+      // 使用setTimeout确保news.js已经初始化完成
+      setTimeout(() => {
+        // 查找对应ID的新闻并打开详情
+        const newsItem = window.state && window.state.data ? 
+                         window.state.data.find(d => String(d.id) === String(selectedNewsId)) : null;
+        
+        if (newsItem) {
+          openModalFromIndex(newsItem);
+        }
+      }, 500);
+    }
+  });
+
+  // 从首页打开新闻详情的函数
+  function openModalFromIndex(item) {
+    const el = {
+      modalTitle: document.getElementById('modalTitle'),
+      modalBody: document.getElementById('modalBody'),
+      modalDate: document.getElementById('modalDate'),
+      modalCategory: document.getElementById('modalCategory'),
+      modalImage: document.getElementById('modalImage'),
+      modal: document.getElementById('newsModal')
+    };
+    
+    if (!el.modalTitle) return; // 确保元素存在
+    
+    el.modalTitle.textContent = item.title;
+    el.modalDate.textContent = item.date;
+    el.modalCategory.textContent = item.category;
+    el.modalImage.src = item.image || '';
+    el.modalBody.innerHTML = `<p>${item.content}</p>`;
+    el.modal.setAttribute('aria-hidden', 'false');
+  }
+</script>
+</body>
+</html>

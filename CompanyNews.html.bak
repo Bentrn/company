@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>乐驰达 - 公司新闻</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- 动态背景容器 -->
+
+s"dynamic-bg">
+<div class="particles-container" id="particles-container">
+    <!-- 粒子将通过JavaScript生成 -->
+</div>
+<div class="wave-bg"></div>
+</div>
+
+<form id="form1" name="form1" method="post">
+  此处显示 form 的内容
+</form>
+<div class="bg-visuals" aria-hidden="true">
+  <canvas id="bg-canvas"></canvas>
+    <svg class="bg-shapes" viewBox="0 0 800 200" preserveAspectRatio="none">
+        <path d="M0,100 C150,200 350,0 800,100 L800 00 L0 0 Z" class="shape shape-1"></path>
+    </svg>
+</div>
+<header class="site-header">
+    <div class="container">
+      <h1 class="logo">廊坊市乐驰达电力工程有限公司</h1>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+                <li><a href="CompanyNews.html">公司新闻</a></li>
+          </ul>
+      </nav>
+        <div class="auth-links">
+            <a href="login.html">登录</a>
+            <span class="sep">|</span>
+            <a href="register.html">注册</a>
+        </div>
+  </div>
+</header>
+<div>
+<<table width="1500" border="2" style="margin: 0 auto; border-collapse: collapse;">
+  <h2 align="center">
+    新闻中心
+  </h2>
+  <tbody>
+    <tr>
+      <td style="background-color: blue;">1</td>
+      <a href=""><td>她安安静静地坐在那里，没有助理跟随，没有口罩帽子遮掩，整个人松弛又自然，和街头随处可见的普通老太太几乎没有任何区别。直到主持人报出“邢质斌老师”的名字，人群里才炸开了锅，这位老人，就是曾坐镇主播台整整二十八年的“国脸”邢质斌。</td></a>
+     <td>2026.8.17</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <a href=""><td>&nbsp;</td></a>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</body>
+</html>

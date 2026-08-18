@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>联系我们 - 廊坊市乐驰达电力工程有限公司</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/news.css">
+  <style>
+    /* ============ 联系页专用样式 ============ */
+
+    /* Hero区域 */
+    .contact-hero {
+      background: linear-gradient(135deg, rgba(15,98,254,0.08) 0%, rgba(111,66,193,0.06) 100%);
+      padding: 60px 0 50px;
+      text-align: center;
+      border-radius: 0 0 30px 30px;
+    }
+
+    .contact-hero h1 {
+      font-size: 2.6rem;
+      color: #0b1220;
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+
+    .contact-hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* 联系信息卡片组 */
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    .info-card {
+      background: #fff;
+      padding: 32px 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid rgba(15,23,42,0.04);
+    }
+
+    .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 44px rgba(15,23,42,0.12);
+    }
+
+    .info-card .info-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, rgba(15,98,254,0.1), rgba(111,66,193,0.08));
+      color: var(--accent);
+    }
+
+    .info-card h4 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: #0b1220;
+    }
+
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .info-card a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .info-card a:hover {
+      color: #0a4ab8;
+    }
+
+    /* 联系主体区 */
+    .contact-main {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      margin: 40px 0;
+    }
+
+    /* 表单卡片 */
+    .form-card {
+      background: #fff;
+      padding: 36px;
+      border-radius: 20px;
+      box-shadow: 0 10px 36px rgba(15,23,42,0.08);
+    }
+
+    .form-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      color: #0b1220;
+    }
+
+    .form-card .form-subtitle {
+      color: var(--muted);
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+
+    .contact-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .contact-form .form-group {
+      margin-bottom: 18px;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #374151;
+      font-size: 0.92rem;
+    }
+
+    .contact-form label .required {
+      color: #ef4444;
+      margin-left: 2px;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f8fafc;
+      box-sizing: border-box;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(15,98,254,0.1);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .contact-form .form-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .contact-form .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: linear-gradient(90deg, #0f62fe 0%, #6f42c1 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(15,98,254,0.28);
+    }
+
+    .contact-form .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15,98,254,0.38);
+    }
+
+    .contact-form .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .contact-form .reset-btn {
+      padding: 14px 24px;
+      background: #f1f5f9;
+      color: #475569;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-form .reset-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* 消息提示 */
+    .form-alert {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .form-alert.show {
+      display: block;
+    }
+
+    .form-alert.success {
+      background: linear-gradient(90deg, rgba(34,197,94,0.1), rgba(34,197,94,0.05));
+      border: 1px solid rgba(34,197,94,0.3);
+      color: #16a34a;
+    }
+
+    .form-alert.error {
+      background: linear-gradient(90deg, rgba(239,68,68,0.1), rgba(239,68,68,0.05));
+      border: 1px solid rgba(239,68,68,0.3);
+      color: #dc2626;
+    }
+
+    .form-alert.info {
+      background: linear-gradient(90deg, rgba(15,98,254,0.1), rgba(15,98,254,0.05));
+      border: 1px solid rgba(15,98,254,0.3);
+      color: #0f62fe;
+    }
+
+    /* 加载动画 */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 右侧信息面板 */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .info-panel .panel-card {
+      background: #fff;
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 10px 36px rgba(15,23,42,0.08);
+    }
+
+    .info-panel h3 {
+      margin: 0 0 20px;
+      font-size: 1.25rem;
+      color: #0b1220;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-panel h3::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 22px;
+      background: var(--accent-2);
+      border-radius: 2px;
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .info-list li {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+      align-items: flex-start;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .info-list .list-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(15,98,254,0.1), rgba(111,66,193,0.08));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .info-list .list-content {
+      flex: 1;
+    }
+
+    .info-list .list-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .info-list .list-value {
+      color: #0b1220;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .info-list .list-value a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .info-list .list-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* 营业时间 */
+    .hours-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      color: #374151;
+    }
+
+    .hours-list li:last-child {
+      border-bottom: none;
+    }
+
+    .hours-list .day {
+      font-weight: 500;
+    }
+
+    .hours-list .time {
+      color: var(--muted);
+    }
+
+    .hours-list .time.closed {
+      color: #ef4444;
+    }
+
+    /* 地图占位 */
+    .map-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 36px rgba(15,23,42,0.08);
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--accent);
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(15,98,254,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,98,254,0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .map-placeholder span {
+      position: relative;
+      z-index: 1;
+      font-size: 1rem;
+    }
+
+    /* FAQ区域 */
+    .faq-section {
+      margin: 60px 0 40px;
+    }
+
+    .faq-section h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      color: #0b1220;
+      margin: 0 0 32px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .faq-item {
+      background: #fff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+      border-left: 4px solid var(--accent);
+    }
+
+    .faq-item h4 {
+      margin: 0 0 8px;
+      color: #0b1220;
+      font-size: 1.05rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 900px) {
+      .info-cards {
+        grid-template-columns: 1fr;
+      }
+      .contact-main {
+        grid-template-columns: 1fr;
+      }
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-form .form-row {
+        grid-template-columns: 1fr;
+      }
+      .contact-hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dynamic-bg">
+    <div class="particles-container" id="particles-container"></div>
+    <div class="wave-bg"></div>
+  </div>
+
+  <div class="bg-visuals" aria-hidden="true">
+    <canvas id="bg-canvas"></canvas>
+    <svg class="bg-shapes" viewBox="0 0 800 200" preserveAspectRatio="none">
+      <path d="M0,100 C150,200 350,0 800,100 L800 00 L0 0 Z" class="shape shape-1"></path>
+    </svg>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">廊坊市乐驰达电力工程有限公司</h1>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="services.html">服务</a></li>
+          <li><a class="active" href="contact.html">联系我们</a></li>
+          <li><a href="CompanyNews.html">公司新闻</a></li>
+        </ul>
+      </nav>
+      <div class="auth-links">
+        <a href="login.html">登录</a>
+        <span class="sep">|</span>
+        <a href="register.html">注册</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <div class="container">
+        <h1>联系我们</h1>
+        <p>无论是项目咨询、技术支持还是合作洽谈，我们的专业团队都随时准备为您服务。</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- 信息卡片 -->
+      <div class="info-cards">
+        <div class="info-card" data-tilt>
+          <div class="info-icon">📍</div>
+          <h4>公司地址</h4>
+          <p>河北省廊坊市<br>某区电力工业园 128 号</p>
+        </div>
+        <div class="info-card" data-tilt>
+          <div class="info-icon">📞</div>
+          <h4>联系电话</h4>
+          <p>
+            <a href="tel:+863161234567">0316-123-4567</a><br>
+            <span style="font-size:0.85rem;">24小时服务热线</span>
+          </p>
+        </div>
+        <div class="info-card" data-tilt>
+          <div class="info-icon">✉️</div>
+          <h4>电子邮箱</h4>
+          <p>
+            <a href="mailto:info@lechida.com">info@lechida.com</a><br>
+            <span style="font-size:0.85rem;">我们会在24小时内回复</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 表单 + 信息面板 -->
+      <div class="contact-main">
+        <!-- 左侧表单 -->
+        <div class="form-card" data-reveal>
+          <h2>发送消息</h2>
+          <p class="form-subtitle">请填写下方表单，我们的团队会尽快与您取得联系。</p>
+
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">姓名 <span class="required">*</span></label>
+                <input type="text" id="contactName" name="name" placeholder="请输入您的姓名" required>
+              </div>
+              <div class="form-group">
+                <label for="contactPhone">电话</label>
+                <input type="tel" id="contactPhone" name="phone" placeholder="请输入您的联系电话">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactEmail">邮箱 <span class="required">*</span></label>
+                <input type="email" id="contactEmail" name="email" placeholder="your@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="contactCompany">公司 / 单位</label>
+                <input type="text" id="contactCompany" name="company" placeholder="选填">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">咨询主题 <span class="required">*</span></label>
+              <input type="text" id="contactSubject" name="subject" placeholder="如：变电站建设咨询、设备维护等" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">详细内容 <span class="required">*</span></label>
+              <textarea id="contactMessage" name="message" rows="6" placeholder="请详细描述您的需求..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn" id="submitBtn">
+                <span id="btnText">发送消息</span>
+              </button>
+              <button type="reset" class="reset-btn">重置</button>
+            </div>
+
+            <div id="formAlert" class="form-alert"></div>
+          </form>
+        </div>
+
+        <!-- 右侧信息 -->
+        <div class="info-panel">
+          <div class="panel-card" data-reveal>
+            <h3>联系方式</h3>
+            <ul class="info-list">
+              <li>
+                <div class="list-icon">🏢</div>
+                <div class="list-content">
+                  <div class="list-label">公司地址</div>
+                  <div class="list-value">河北省廊坊市某区电力工业园 128 号</div>
+                </div>
+              </li>
+              <li>
+                <div class="list-icon">📞</div>
+                <div class="list-content">
+                  <div class="list-label">服务热线</div>
+                  <div class="list-value"><a href="tel:+863161234567">0316-123-4567</a></div>
+                </div>
+              </li>
+              <li>
+                <div class="list-icon">✉️</div>
+                <div class="list-content">
+                  <div class="list-label">电子邮箱</div>
+                  <div class="list-value"><a href="mailto:info@lechida.com">info@lechida.com</a></div>
+                </div>
+              </li>
+              <li>
+                <div class="list-icon">📠</div>
+                <div class="list-content">
+                  <div class="list-label">传真</div>
+                  <div class="list-value">0316-123-4568</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel-card" data-reveal>
+            <h3>营业时间</h3>
+            <ul class="hours-list">
+              <li><span class="day">周一至周五</span><span class="time">09:00 - 18:00</span></li>
+              <li><span class="day">周六</span><span class="time">10:00 - 16:00</span></li>
+              <li><span class="day">周日</span><span class="time closed">休息</span></li>
+              <li><span class="day">法定节假日</span><span class="time closed">休息</span></li>
+            </ul>
+            <p style="margin:12px 0 0;color:var(--muted);font-size:0.85rem;">
+              * 紧急情况请拨打 24 小时服务热线
+            </p>
+          </div>
+
+          <div class="map-card" data-reveal>
+            <div class="map-placeholder">
+              <span>📍 河北省廊坊市某区电力工业园 128 号</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-section">
+        <h2>常见问题</h2>
+        <div class="faq-grid">
+          <div class="faq-item" data-tilt>
+            <h4>你们提供哪些电力工程服务？</h4>
+            <p>我们提供变电站建设、输配电工程、电力设备安装调试、电力设施维护等全流程电力工程服务，覆盖从设计到施工的各个阶段。</p>
+          </div>
+          <div class="faq-item" data-tilt>
+            <h4>项目周期一般是多久？</h4>
+            <p>根据项目规模和复杂度不同，周期从几周到数月不等。小型配电工程通常 2-4 周，大型变电站项目可能需要 3-6 个月。</p>
+          </div>
+          <div class="faq-item" data-tilt>
+            <h4>是否提供售后服务？</h4>
+            <p>我们为所有项目提供为期一年的免费质保服务，质保期内出现任何问题均可免费维修。同时提供长期的维护保养服务。</p>
+          </div>
+          <div class="faq-item" data-tilt>
+            <h4>如何获取项目报价？</h4>
+            <p>请通过本页表单联系我们，提供项目基本信息和需求说明，我们的工程师会在 3 个工作日内为您提供详细报价方案。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 廊坊市乐驰达电力工程有限公司。保留所有权利。</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js" defer></script>
+  <script>
+    (function(){
+      const form = document.getElementById('contactForm');
+      const alertEl = document.getElementById('formAlert');
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+
+      function showAlert(msg, type) {
+        alertEl.textContent = msg;
+        alertEl.className = 'form-alert show ' + type;
+        if (type === 'success') {
+          setTimeout(() => {
+            alertEl.className = 'form-alert';
+          }, 5000);
+        }
+      }
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const subject = form.subject.value.trim();
+        const message = form.message.value.trim();
+
+        if (!name || !email || !subject || !message) {
+          showAlert('请填写所有必填项', 'error');
+          return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showAlert('请输入正确的邮箱地址', 'error');
+          return;
+        }
+
+        const phone = form.phone ? form.phone.value.trim() : '';
+        const company = form.company ? form.company.value.trim() : '';
+
+        const contactData = { name, email, phone, company, subject, message };
+
+        submitBtn.disabled = true;
+        btnText.innerHTML = '<span class="spinner"></span> 发送中...';
+
+        try {
+          const response = await API.Contact.sendContactForm(contactData);
+
+          if (response.success) {
+            showAlert('消息已成功发送！我们会尽快回复您。', 'success');
+            form.reset();
+          } else {
+            showAlert(response.message || '发送失败，请稍后再试', 'error');
+          }
+        } catch (error) {
+          showAlert('网络错误，请稍后再试或直接拨打服务热线。', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          btnText.textContent = '发送消息';
+        }
+      });
+
+      form.addEventListener('reset', function() {
+        alertEl.className = 'form-alert';
+      });
+    })();
+  </script>
+</body>
+</html>
